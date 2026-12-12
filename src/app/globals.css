@@ -1,0 +1,291 @@
+/*
+ * FairQuote design tokens — "the marked-up proforma".
+ *
+ * The product audits a dealer's quote the way a sharp friend would with a pen, so the
+ * visual language borrows from that desk: paper, ink, a red pen for overcharges, a
+ * highlighter for fair amounts, a stamp for verified prices, and number-plate blue for
+ * actions.
+ */
+@import "tailwindcss";
+@import "tw-animate-css";
+
+/*
+ * Self-hosted subset fonts (see public/fonts/README.md). The ₹ glyph is a separate tiny file,
+ * fetched only when a ₹ is on screen. The Archivo text file is preloaded in layout.tsx.
+ */
+@font-face {
+  font-family: "Archivo";
+  src: url("/fonts/archivo-text.v1.woff2") format("woff2");
+  font-weight: 400 800;
+  font-stretch: 100% 118%;
+  font-display: swap;
+  unicode-range: U+0020-007E, U+00A0-00FF, U+2013-2014, U+2018-201D, U+2022, U+2026;
+}
+@font-face {
+  font-family: "Archivo";
+  src: url("/fonts/archivo-rupee.v1.woff2") format("woff2");
+  font-weight: 400 800;
+  font-stretch: 100% 118%;
+  font-display: swap;
+  unicode-range: U+20B9;
+}
+@font-face {
+  font-family: "Kalam";
+  src: url("/fonts/kalam-700-text.v1.woff2") format("woff2");
+  font-weight: 700;
+  font-display: swap;
+  unicode-range: U+0020-007E, U+00A0-00FF, U+2013-2014, U+2018-201D, U+2022, U+2026;
+}
+@font-face {
+  font-family: "Kalam";
+  src: url("/fonts/kalam-700-rupee.v1.woff2") format("woff2");
+  font-weight: 700;
+  font-display: swap;
+  unicode-range: U+20B9;
+}
+
+@theme inline {
+  /* Archivo's width axis does the work of a second display face; Kalam is the pen. */
+  --font-sans: "Archivo", ui-sans-serif, system-ui, sans-serif;
+  --font-hand: "Kalam", "Segoe Print", cursive;
+
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-ring-offset-background: var(--background);
+
+  --color-ink: var(--ink);
+  --color-highlight: var(--highlight);
+  --color-success: var(--success);
+  --color-success-soft: var(--success-soft);
+  --color-success-foreground: var(--success-foreground);
+  --color-warning: var(--warning);
+  --color-warning-soft: var(--warning-soft);
+  --color-warning-foreground: var(--warning-foreground);
+  --color-danger: var(--danger);
+  --color-danger-soft: var(--danger-soft);
+  --color-danger-foreground: var(--danger-foreground);
+}
+
+:root {
+  --radius: 0.625rem;
+
+  /* Paper and desk */
+  --background: oklch(0.957 0.007 260.7); /* desk   #EEF1F6 */
+  --card: oklch(1 0 0); /* paper  #FFFFFF */
+  --popover: oklch(1 0 0);
+  --border: oklch(0.902 0.014 258.3); /* rule   #D9DFE8 */
+  --input: oklch(0.902 0.014 258.3);
+  --muted: oklch(0.942 0.009 258.3);
+
+  /* Ink */
+  --ink: oklch(0.252 0.057 258.3); /* #10223D */
+  --foreground: var(--ink);
+  --card-foreground: var(--ink);
+  --popover-foreground: var(--ink);
+  --muted-foreground: oklch(0.505 0.033 261.4); /* #5A6578 */
+
+  /* Number-plate blue: every action */
+  --primary: oklch(0.484 0.207 264.3); /* #1F4FD1 */
+  --primary-foreground: oklch(0.99 0 0);
+  --accent: oklch(0.946 0.025 268.8); /* #E6EDFF */
+  --accent-foreground: oklch(0.484 0.207 264.3);
+  --secondary: oklch(1 0 0);
+  --secondary-foreground: var(--ink);
+  --ring: oklch(0.484 0.207 264.3);
+
+  /* The desk kit */
+  --highlight: oklch(0.916 0.14 96); /* highlighter #FFE36E */
+  --success: oklch(0.505 0.108 160.2); /* stamp green #13774F */
+  --success-soft: oklch(0.952 0.021 166.1);
+  --success-foreground: oklch(0.99 0.01 166);
+  --warning: oklch(0.531 0.119 65.1); /* amber #9A5B00 */
+  --warning-soft: oklch(0.962 0.038 83.8);
+  --warning-foreground: oklch(0.99 0.01 84);
+  --danger: oklch(0.535 0.192 22.7); /* red pen #C42634 */
+  --danger-soft: oklch(0.957 0.019 9.3);
+  --danger-foreground: oklch(0.99 0.01 23);
+  --destructive: var(--danger);
+  --destructive-foreground: var(--danger-foreground);
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+
+  html {
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+    /* In-page jumps land below the sticky header. */
+    scroll-padding-top: 5rem;
+  }
+
+  /* Taps feel instant: no grey flash on mobile, no double-tap-to-zoom wait on controls. */
+  a,
+  button,
+  input,
+  select,
+  label,
+  [role="button"],
+  [role="radio"] {
+    -webkit-tap-highlight-color: transparent;
+    touch-action: manipulation;
+  }
+
+  body {
+    /* Nothing may push the page sideways on a phone; clip keeps position: sticky working. */
+    overflow-x: clip;
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-ring);
+    outline-offset: 2px;
+  }
+}
+
+@utility container-page {
+  margin-inline: auto;
+  width: 100%;
+  max-width: 76rem;
+  padding-inline: 1rem;
+  @media (width >= 40rem) {
+    padding-inline: 1.5rem;
+  }
+  @media (width >= 64rem) {
+    padding-inline: 2rem;
+  }
+}
+
+/* Wide, heavy Archivo for headlines — the road-sign voice. */
+@utility font-display {
+  font-weight: 800;
+  font-stretch: 118%;
+  letter-spacing: -0.02em;
+}
+
+/* Fair amounts get the highlighter. */
+@utility mark-fair {
+  background-image: linear-gradient(
+    100deg,
+    transparent 2%,
+    color-mix(in oklch, var(--highlight) 85%, transparent) 4%,
+    var(--highlight) 94%,
+    transparent 97%
+  );
+  background-size: 100% 62%;
+  background-position: 0 72%;
+  background-repeat: no-repeat;
+  padding-inline: 0.15em;
+  margin-inline: -0.15em;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+
+/* Overcharged amounts get struck through in red pen. */
+@utility strike-pen {
+  position: relative;
+  &::after {
+    content: "";
+    position: absolute;
+    left: -6%;
+    right: -6%;
+    top: 52%;
+    height: 2px;
+    border-radius: 2px;
+    background: var(--danger);
+    transform: rotate(-4deg);
+  }
+}
+
+/* A sheet of paper sitting on the desk. */
+@utility paper {
+  background-color: var(--card);
+  border-radius: 4px;
+  box-shadow:
+    0 1px 0 color-mix(in oklch, var(--ink) 6%, transparent),
+    0 18px 40px -18px color-mix(in oklch, var(--ink) 35%, transparent);
+}
+
+/*
+ * The one orchestrated moment: on the home hero the pen marks the quote, then the
+ * stamp lands. `motion-safe:` on every use keeps it still for reduced motion.
+ */
+@theme {
+  --animate-pen-strike: pen-strike 420ms cubic-bezier(0.65, 0, 0.35, 1) both;
+  --animate-pen-circle: pen-circle 650ms cubic-bezier(0.65, 0, 0.35, 1) both;
+  --animate-ink-in: ink-in 360ms ease-out both;
+  --animate-stamp: stamp 520ms cubic-bezier(0.2, 0.9, 0.25, 1.2) both;
+
+  @keyframes pen-strike {
+    from {
+      transform: scaleX(0);
+    }
+    to {
+      transform: scaleX(1);
+    }
+  }
+  @keyframes pen-circle {
+    from {
+      stroke-dashoffset: 1;
+    }
+    to {
+      stroke-dashoffset: 0;
+    }
+  }
+  @keyframes ink-in {
+    from {
+      opacity: 0;
+      transform: translateY(2px);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+  @keyframes stamp {
+    0% {
+      opacity: 0;
+      transform: scale(1.35);
+    }
+    70% {
+      opacity: 1;
+      transform: scale(0.94);
+    }
+    100% {
+      opacity: 1;
+      transform: scale(1);
+    }
+  }
+}
+
+/* Below-the-fold sections: the browser skips their rendering work until they near the viewport. */
+@utility render-lazy {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 640px;
+}
