@@ -11,7 +11,7 @@
 
 /*
  * Self-hosted subset fonts (see public/fonts/README.md). The ₹ glyph is a separate tiny file,
- * fetched only when a ₹ is on screen. The Archivo text file is preloaded in layout.tsx.
+ * fetched only when a ₹ is on screen. The Archivo text file is preloaded in index.html.
  */
 @font-face {
   font-family: "Archivo";

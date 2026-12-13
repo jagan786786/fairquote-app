@@ -1,33 +1,99 @@
-import { ArrowRight } from "lucide-react";
-import Link from "next/link";
+import { ArrowRight, Menu, X } from "lucide-react";
+import { useEffect, useState } from "react";
+import { Link, useLocation } from "react-router";
 
 import { Button } from "@/components/ui/button";
-import { appLinks, sectionNav } from "@/config/site";
+import { appLinks, routes, sectionNav } from "@/config/site";
+import { cn } from "@/lib/utils";
 import { Logo } from "./logo";
 
+const links = [...sectionNav, { href: routes.methodology, label: "Methodology" }];
+
 export function SiteHeader() {
+  const [scrolled, setScrolled] = useState(false);
+  const location = useLocation();
+  // The phone menu belongs to the page it was opened on, so it closes on navigation.
+  const [openOn, setOpenOn] = useState<string | null>(null);
+  const open = openOn === location.key;
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 8);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
   return (
-    <header className="sticky top-0 z-40 border-b border-ink/10 bg-background/90 backdrop-blur">
+    <header
+      className={cn(
+        "sticky top-0 z-40 border-b bg-card/90 backdrop-blur-md transition-shadow duration-300",
+        scrolled ? "shadow-[0_1px_12px_-6px_rgb(16_34_61/0.25)]" : "border-transparent",
+      )}
+    >
       <div className="container-page flex h-16 items-center justify-between gap-4">
         <Logo />
-        <nav aria-label="Main" className="hidden items-center gap-1 md:flex">
-          {sectionNav.map((item) => (
+        <nav aria-label="Main" className="hidden items-center gap-1 lg:flex">
+          {links.map((item) => (
             <Link
               key={item.href}
-              href={item.href}
-              className="rounded-md px-3 py-2 text-sm font-medium text-muted-foreground transition-colors hover:text-foreground"
+              to={item.href}
+              className="rounded-md px-3 py-2 text-sm font-medium text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
             >
               {item.label}
             </Link>
           ))}
         </nav>
-        <Button asChild size="sm">
-          <a href={appLinks.home}>
-            Open the app
-            <ArrowRight />
-          </a>
-        </Button>
+        <div className="flex items-center gap-2">
+          <Button asChild variant="ghost" size="sm" className="hidden sm:inline-flex">
+            <a href={appLinks.home}>Sign in</a>
+          </Button>
+          <Button asChild size="sm" className="shadow-sm">
+            <a href={appLinks.calculator}>
+              Price your car
+              <ArrowRight />
+            </a>
+          </Button>
+          <button
+            type="button"
+            onClick={() => setOpenOn(open ? null : location.key)}
+            aria-expanded={open}
+            aria-controls="mobile-menu"
+            aria-label={open ? "Close menu" : "Open menu"}
+            className="flex size-9 items-center justify-center rounded-md border bg-background lg:hidden"
+          >
+            {open ? <X className="size-4" /> : <Menu className="size-4" />}
+          </button>
+        </div>
       </div>
+
+      {open && (
+        <nav
+          id="mobile-menu"
+          aria-label="Menu"
+          className="border-t bg-card duration-200 animate-in fade-in slide-in-from-top-2 motion-reduce:animate-none lg:hidden"
+        >
+          <ul className="container-page grid gap-1 py-3">
+            {links.map((item) => (
+              <li key={item.href}>
+                <Link
+                  to={item.href}
+                  className="block rounded-md px-3 py-2.5 text-sm font-medium hover:bg-muted"
+                >
+                  {item.label}
+                </Link>
+              </li>
+            ))}
+            <li>
+              <a
+                href={appLinks.home}
+                className="block rounded-md px-3 py-2.5 text-sm font-medium hover:bg-muted"
+              >
+                Sign in
+              </a>
+            </li>
+          </ul>
+        </nav>
+      )}
     </header>
   );
 }

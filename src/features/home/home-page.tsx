@@ -1,21 +1,29 @@
-import { ChargeKinds } from "./components/charge-kinds";
+import { AuditExample } from "./components/audit-example";
 import { CtaBand } from "./components/cta-band";
 import { Faq } from "./components/faq";
-import { Features } from "./components/features";
 import { Hero } from "./components/hero";
-import { HowItWorks } from "./components/how-it-works";
+import { Journey } from "./components/journey";
+import { PriceAnatomy } from "./components/price-anatomy";
 import { Problem } from "./components/problem";
+import { ToolsTour } from "./components/tools-tour";
+import { Trust } from "./components/trust";
 
+/**
+ * The story of the page, top to bottom: the promise, the problem, the four steps, how a fair
+ * price is built, the app itself, a marked-up quote, why to trust it, questions, and the ask.
+ */
 export function HomePage() {
   return (
-    <div className="container-page">
+    <>
       <Hero />
       <Problem />
-      <ChargeKinds />
-      <HowItWorks />
-      <Features />
+      <Journey />
+      <PriceAnatomy />
+      <ToolsTour />
+      <AuditExample />
+      <Trust />
       <Faq />
       <CtaBand />
-    </div>
+    </>
   );
 }

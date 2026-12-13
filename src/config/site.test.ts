@@ -7,13 +7,13 @@ describe("siteConfig.appUrl", () => {
   });
 
   it("drops a trailing slash so app links don't double up", async () => {
-    vi.stubEnv("NEXT_PUBLIC_APP_URL", "https://app.example.com/");
+    vi.stubEnv("VITE_APP_URL", "https://app.example.com/");
     const { appLinks } = await import("./site");
     expect(appLinks.calculator).toBe("https://app.example.com/calculator");
   });
 
   it("falls back to the local app in development", async () => {
-    vi.stubEnv("NEXT_PUBLIC_APP_URL", "");
+    vi.stubEnv("VITE_APP_URL", "");
     const { siteConfig } = await import("./site");
     expect(siteConfig.appUrl).toBe("http://localhost:3000");
   });
