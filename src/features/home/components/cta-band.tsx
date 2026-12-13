@@ -1,30 +1,50 @@
-import { ArrowRight, MapPin } from "lucide-react";
+import { ArrowRight, FileCheck2, MapPin } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
 import { appLinks, siteConfig } from "@/config/site";
 
 export function CtaBand() {
   return (
-    <section
-      aria-labelledby="cta-title"
-      className="my-16 rounded-2xl bg-ink px-6 py-12 text-primary-foreground sm:px-12"
-    >
-      <p className="flex items-center gap-2 text-sm font-medium opacity-80">
-        <MapPin className="size-4" aria-hidden />
-        Live for {siteConfig.region}, {siteConfig.state}
-      </p>
-      <h2 id="cta-title" className="font-display mt-3 max-w-2xl text-3xl leading-tight sm:text-4xl">
-        Walk into the showroom knowing the number.
-      </h2>
-      <p className="mt-3 max-w-xl text-lg leading-8 opacity-80">
-        It takes about 30 seconds to price a car, and no sign-up.
-      </p>
-      <Button asChild size="lg" variant="secondary" className="mt-8 h-12 px-6 text-base">
-        <a href={appLinks.calculator}>
-          Price your car
-          <ArrowRight />
-        </a>
-      </Button>
+    <section aria-labelledby="cta-title" className="py-20 sm:py-24">
+      <div className="container-page">
+        <div className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-ink via-[oklch(0.3_0.09_262)] to-primary px-6 py-14 text-center text-white sm:px-12">
+          <div
+            aria-hidden
+            className="pointer-events-none absolute -left-24 -top-24 size-72 rounded-full bg-white/10 blur-3xl"
+          />
+          <p className="relative inline-flex items-center gap-2 rounded-full bg-white/10 px-3 py-1 text-xs font-semibold">
+            <MapPin className="size-3.5" aria-hidden />
+            Live for {siteConfig.region}, {siteConfig.state}
+          </p>
+          <h2
+            id="cta-title"
+            className="relative mx-auto mt-4 max-w-2xl text-balance text-3xl font-extrabold leading-tight tracking-tight sm:text-4xl"
+          >
+            Walk into the showroom knowing the number.
+          </h2>
+          <p className="relative mx-auto mt-3 max-w-xl text-lg leading-8 text-white/75">
+            Price your car in about 30 seconds. No sign-up needed to try it.
+          </p>
+          <div className="relative mt-8 flex flex-col justify-center gap-3 sm:flex-row">
+            <Button asChild size="lg" variant="secondary" className="h-12 px-6 text-base shadow-lg">
+              <a href={appLinks.calculator}>
+                Price your car
+                <ArrowRight />
+              </a>
+            </Button>
+            <Button
+              asChild
+              size="lg"
+              variant="ghost"
+              className="h-12 px-6 text-base text-white hover:bg-white/10 hover:text-white"
+            >
+              <a href={appLinks.quoteChecker}>
+                <FileCheck2 />I already have a quote
+              </a>
+            </Button>
+          </div>
+        </div>
+      </div>
     </section>
   );
 }

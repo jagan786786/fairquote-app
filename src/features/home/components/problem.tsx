@@ -1,39 +1,60 @@
-const facts = [
+import { Layers, MapPinned, Receipt, type LucideIcon } from "lucide-react";
+
+import { SectionHeading } from "@/components/shared/section-heading";
+import { toneChip, type Tone } from "@/components/shared/stat-tile";
+import { cn } from "@/lib/utils";
+
+const problems: { icon: LucideIcon; tone: Tone; title: string; body: string }[] = [
   {
-    figure: "1 number",
-    title: "is all most showrooms give you",
-    detail:
-      "An “on-road price” with insurance, accessories and handling fees bundled in, so you can’t see which parts are negotiable.",
+    icon: Layers,
+    tone: "danger",
+    title: "Everything is in one number",
+    body: "Showrooms quote a single “on-road price”. Insurance, accessories and handling fees sit inside it, so you can’t see which parts you’re allowed to question.",
   },
   {
-    figure: "City-level",
-    title: "is as close as aggregators get",
-    detail:
-      "Price sites show one figure per city. Two showrooms in the same city can quote very different totals for the same car.",
+    icon: MapPinned,
+    tone: "warning",
+    title: "Price sites stop at the city",
+    body: "Aggregators show one figure for Hyderabad. Road tax and fees follow your RTO, and two showrooms a few kilometres apart can quote very different totals for the same car.",
   },
   {
-    figure: "₹0",
-    title: "is the fair price of a handling fee",
-    detail:
-      "Some charges on a proforma aren’t required by law at all. You can ask for them to be removed if you know which ones.",
+    icon: Receipt,
+    tone: "primary",
+    title: "Some charges aren’t required at all",
+    body: "Handling fees, bundled accessories and extended warranties are dealer extras. You can ask for them to be removed, but only if you know which lines they are.",
   },
 ];
 
 export function Problem() {
   return (
-    <section aria-labelledby="problem" className="border-t border-ink/15 py-16">
-      <h2 id="problem" className="font-display max-w-2xl text-3xl leading-tight sm:text-4xl">
-        Why car quotes are hard to check
-      </h2>
-      <ul className="mt-10 grid gap-10 sm:grid-cols-3 sm:gap-8">
-        {facts.map((fact) => (
-          <li key={fact.figure}>
-            <p className="font-display text-4xl leading-none text-primary">{fact.figure}</p>
-            <h3 className="mt-3 text-lg font-bold">{fact.title}</h3>
-            <p className="mt-2 leading-7 text-muted-foreground">{fact.detail}</p>
-          </li>
-        ))}
-      </ul>
+    <section aria-labelledby="problem-title" className="py-20 sm:py-24">
+      <div className="container-page">
+        <SectionHeading
+          id="problem-title"
+          eyebrow="The problem"
+          title="A car quote is hard to check on your own"
+          description="Most buyers sign without knowing which parts of the price are fixed by law and which were added by the showroom."
+        />
+        <ul className="mt-10 grid gap-4 md:grid-cols-3">
+          {problems.map(({ icon: Icon, tone, title, body }) => (
+            <li
+              key={title}
+              className="rounded-xl border bg-card p-6 shadow-sm transition-all duration-300 hover:-translate-y-0.5 hover:shadow-md"
+            >
+              <span
+                className={cn(
+                  "flex size-11 items-center justify-center rounded-lg",
+                  toneChip[tone],
+                )}
+              >
+                <Icon className="size-5" aria-hidden />
+              </span>
+              <h3 className="mt-5 text-lg font-bold">{title}</h3>
+              <p className="mt-2 leading-7 text-muted-foreground">{body}</p>
+            </li>
+          ))}
+        </ul>
+      </div>
     </section>
   );
 }
