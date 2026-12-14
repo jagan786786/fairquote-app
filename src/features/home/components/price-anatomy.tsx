@@ -60,7 +60,7 @@ export function PriceAnatomy() {
           <div className="flex flex-wrap items-end justify-between gap-4">
             <div>
               <p className="text-sm font-medium text-muted-foreground">Fair on-road price</p>
-              <p className="mt-1 text-3xl font-extrabold tracking-tight tabular-nums sm:text-4xl">
+              <p className="font-display mt-1 text-3xl tabular-nums sm:text-4xl">
                 {formatLakhRange(sampleFair.fairLow, sampleFair.fairHigh)}
               </p>
             </div>

@@ -126,7 +126,7 @@ export function MethodologyPage() {
       <section className="border-b bg-card">
         <div className="container-page py-14 sm:py-16">
           <p className="text-xs font-bold uppercase tracking-[0.14em] text-primary">Methodology</p>
-          <h1 className="mt-2 max-w-3xl text-balance text-4xl font-extrabold leading-tight tracking-tight sm:text-5xl">
+          <h1 className="mt-2 max-w-3xl text-balance font-display text-3xl leading-tight sm:text-[2.6rem]">
             How we work out a fair on-road price
           </h1>
           <p className="mt-4 max-w-2xl text-lg leading-8 text-muted-foreground">
@@ -153,7 +153,7 @@ export function MethodologyPage() {
 
       <div className="container-page space-y-14 py-14 sm:py-16">
         <section aria-labelledby="formula-title">
-          <h2 id="formula-title" className="text-2xl font-extrabold tracking-tight">
+          <h2 id="formula-title" className="font-display text-2xl">
             The formula
           </h2>
           <p className="mt-2 max-w-2xl text-muted-foreground">

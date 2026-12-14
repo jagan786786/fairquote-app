@@ -1,9 +1,9 @@
-import { ArrowRight, Menu, X } from "lucide-react";
+import { ArrowRight, MapPin, Menu, X } from "lucide-react";
 import { useEffect, useState } from "react";
 import { Link, useLocation } from "react-router";
 
 import { Button } from "@/components/ui/button";
-import { appLinks, routes, sectionNav } from "@/config/site";
+import { appLinks, routes, sectionNav, siteConfig } from "@/config/site";
 import { cn } from "@/lib/utils";
 import { Logo } from "./logo";
 
@@ -26,8 +26,8 @@ export function SiteHeader() {
   return (
     <header
       className={cn(
-        "sticky top-0 z-40 border-b bg-card/90 backdrop-blur-md transition-shadow duration-300",
-        scrolled ? "shadow-[0_1px_12px_-6px_rgb(16_34_61/0.25)]" : "border-transparent",
+        "sticky top-0 z-40 border-b bg-card/90 backdrop-blur-md transition-shadow duration-300 supports-[backdrop-filter]:bg-card/80",
+        scrolled && "shadow-[0_1px_12px_-6px_rgb(16_34_61/0.18)]",
       )}
     >
       <div className="container-page flex h-16 items-center justify-between gap-4">
@@ -44,6 +44,10 @@ export function SiteHeader() {
           ))}
         </nav>
         <div className="flex items-center gap-2">
+          <span className="hidden items-center gap-1.5 rounded-full border bg-background px-3 py-1 text-xs font-medium xl:inline-flex">
+            <MapPin className="size-3.5 text-primary" aria-hidden />
+            {siteConfig.region}
+          </span>
           <Button asChild variant="ghost" size="sm" className="hidden sm:inline-flex">
             <a href={appLinks.home}>Sign in</a>
           </Button>
