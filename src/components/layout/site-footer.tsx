@@ -61,8 +61,19 @@ export function SiteFooter() {
           <h2 className="text-sm font-bold">Account</h2>
           <ul className="mt-3 space-y-2 text-sm">
             <li>
-              <a href={appLinks.home} className="text-white/65 transition-colors hover:text-white">
+              <a
+                href={appLinks.signIn}
+                className="text-white/65 transition-colors hover:text-white"
+              >
                 Sign in
+              </a>
+            </li>
+            <li>
+              <a
+                href={appLinks.signUp}
+                className="text-white/65 transition-colors hover:text-white"
+              >
+                Create a free account
               </a>
             </li>
             <li>

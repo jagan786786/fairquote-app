@@ -23,12 +23,13 @@ export function CtaBand() {
             Walk into the showroom knowing the number.
           </h2>
           <p className="relative mx-auto mt-3 max-w-xl text-lg leading-8 text-white/75">
-            Price your car in about 30 seconds. No sign-up needed to try it.
+            Create a free account with Google or your email, then price your car in about 30
+            seconds.
           </p>
           <div className="relative mt-8 flex flex-col justify-center gap-3 sm:flex-row">
             <Button asChild size="lg" variant="secondary" className="h-12 px-6 text-base shadow-lg">
-              <a href={appLinks.calculator}>
-                Price your car
+              <a href={appLinks.signUp}>
+                Create a free account
                 <ArrowRight />
               </a>
             </Button>

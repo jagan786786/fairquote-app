@@ -49,7 +49,7 @@ export function SiteHeader() {
             {siteConfig.region}
           </span>
           <Button asChild variant="ghost" size="sm" className="hidden sm:inline-flex">
-            <a href={appLinks.home}>Sign in</a>
+            <a href={appLinks.signIn}>Sign in</a>
           </Button>
           <Button asChild size="sm" className="shadow-sm">
             <a href={appLinks.calculator}>
@@ -89,10 +89,18 @@ export function SiteHeader() {
             ))}
             <li>
               <a
-                href={appLinks.home}
+                href={appLinks.signIn}
                 className="block rounded-md px-3 py-2.5 text-sm font-medium hover:bg-muted"
               >
                 Sign in
+              </a>
+            </li>
+            <li>
+              <a
+                href={appLinks.signUp}
+                className="block rounded-md px-3 py-2.5 text-sm font-medium hover:bg-muted"
+              >
+                Create a free account
               </a>
             </li>
           </ul>

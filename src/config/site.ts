@@ -18,6 +18,9 @@ export const appLinks = {
   compare: `${appUrl}/compare`,
   negotiationPack: `${appUrl}/negotiation-pack`,
   settings: `${appUrl}/settings`,
+  /** The app's own sign-in pages (Clerk). Sign-in happens there, on the app's domain. */
+  signIn: `${appUrl}/sign-in`,
+  signUp: `${appUrl}/sign-up`,
 } as const;
 
 export const routes = {
