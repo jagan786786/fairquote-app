@@ -35,9 +35,9 @@ export const faqs: { question: string; answer: ReactNode }[] = [
     question: "Is it free? Do I need an account?",
     answer: (
       <>
-        Pricing a car and auditing a quote are free. You can try every tool without signing up; sign
-        in to keep your car, your checks and your preferences in one place. Your account lives in
-        the app’s{" "}
+        Yes, it’s free. You need a free account, made with Google or your email in under a minute,
+        so your car, your checks and your preferences are kept together on any device. Your account
+        lives in the app’s{" "}
         <a href={appLinks.settings} className="font-medium text-primary hover:underline">
           settings
         </a>
@@ -48,7 +48,7 @@ export const faqs: { question: string; answer: ReactNode }[] = [
   {
     question: "Do you share my number with dealers?",
     answer:
-      "No. You don’t need to give a phone number to use the tools, and we never sell or pass contact details to showrooms.",
+      "No. FairQuote never asks for your phone number, and we never sell or pass your details to showrooms.",
   },
   {
     question: "Which cities do you cover?",

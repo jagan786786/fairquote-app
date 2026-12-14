@@ -34,7 +34,7 @@ const promises: { icon: LucideIcon; title: string; body: string }[] = [
   {
     icon: Lock,
     title: "Your details stay yours",
-    body: "You can use the tools without a phone number. We never sell or pass contact details to showrooms.",
+    body: "Sign up with Google or your email; we never ask for your phone number, and never sell or pass your details to showrooms.",
   },
 ];
 
