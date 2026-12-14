@@ -7,7 +7,7 @@ export function CtaBand() {
   return (
     <section aria-labelledby="cta-title" className="py-20 sm:py-24">
       <div className="container-page">
-        <div className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-ink via-[oklch(0.3_0.09_262)] to-primary px-6 py-14 text-center text-white sm:px-12">
+        <div className="relative overflow-hidden rounded-2xl bg-gradient-to-br from-ink via-[oklch(0.3_0.09_262)] to-primary px-6 py-14 text-center text-white sm:px-12">
           <div
             aria-hidden
             className="pointer-events-none absolute -left-24 -top-24 size-72 rounded-full bg-white/10 blur-3xl"
@@ -18,7 +18,7 @@ export function CtaBand() {
           </p>
           <h2
             id="cta-title"
-            className="relative mx-auto mt-4 max-w-2xl text-balance text-3xl font-extrabold leading-tight tracking-tight sm:text-4xl"
+            className="relative mx-auto mt-4 max-w-2xl text-balance font-display text-[1.75rem] leading-tight sm:text-[2.15rem]"
           >
             Walk into the showroom knowing the number.
           </h2>
