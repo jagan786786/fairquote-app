@@ -140,7 +140,7 @@
     -webkit-text-size-adjust: 100%;
     text-size-adjust: 100%;
     /* In-page jumps land below the sticky header. */
-    scroll-padding-top: 5rem;
+    scroll-padding-top: 4rem;
   }
 
   /* Taps feel instant: no grey flash on mobile, no double-tap-to-zoom wait on controls. */

@@ -1,11 +1,4 @@
-export type CarVariant = {
-  id: string;
-  brand: string;
-  model: string;
-  variant: string;
-  name: string;
-  exShowroom: number;
-};
+export type CarVariant = { id: string; name: string; exShowroom: number };
 
 /**
  * How a charge behaves at the showroom:
@@ -15,7 +8,8 @@ export type CarVariant = {
  */
 export type ChargeBucket = "fixed" | "range" | "optional";
 
-export type OwnerType = "individual" | "company";
+/** Who the car is registered to: road tax differs for each (the API's owner types). */
+export type OwnerType = "individual" | "individual_additional" | "company";
 
 export type PaymentMode = "cash" | "loan";
 
@@ -24,6 +18,8 @@ export type PriceLine = {
   label: string;
   dealerAmount: number;
   fairAmount: number;
+  /** The high end, for a charge whose fair price is a range. */
+  fairHigh?: number;
   bucket: ChargeBucket;
   source: string;
   explanation: string;
@@ -32,7 +28,6 @@ export type PriceLine = {
 
 export type FairPriceInput = {
   variantId: string;
-  pincode: string;
   ownerType: OwnerType;
   payment: PaymentMode;
 };
@@ -44,13 +39,8 @@ export type FairPrice = FairPriceInput & {
   fairHigh: number;
   insuranceLow: number;
   insuranceHigh: number;
+  /** Every charge on the example dealer's quote for this purchase, with its fair amount. */
   lines: PriceLine[];
-  sourceNote: string;
-};
-
-export type QuoteCheck = {
-  lines: PriceLine[];
-  fair: FairPrice;
 };
 
 export type QuoteSummary = {
@@ -60,33 +50,21 @@ export type QuoteSummary = {
   flaggedLines: PriceLine[];
 };
 
-export type ShowroomHighlight = { label: string; tone: "positive" | "negative" | "neutral" };
-
-export type ShowroomConfidence = "verified" | "estimated";
-
-export type Showroom = {
+export type ExampleShowroom = {
   id: string;
   name: string;
-  area: string;
   distanceKm: number;
-  effectivePrice: number;
-  confidence: ShowroomConfidence;
-  verifiedDaysAgo?: number;
-  highlights: ShowroomHighlight[];
-  history: { label: string; amount: number }[];
+  /** Rupees above the low end of the fair price. */
+  aboveFair: number;
+  confidence: "verified" | "estimated";
+  note: string;
 };
 
-export type ShowroomComparison = {
-  variant: CarVariant;
-  radiusKm: number;
-  showrooms: Showroom[];
-  sourceNote: string;
-};
+export type RankedShowroom = ExampleShowroom & { price: number };
 
 export type ChargeBucketInfo = {
   id: ChargeBucket;
   title: string;
-  shortLabel: string;
   description: string;
-  source: string;
+  youDo: string;
 };

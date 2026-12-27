@@ -1,20 +1,41 @@
-import { ArrowRight, MapPin, Menu, X } from "lucide-react";
-import { useEffect, useState } from "react";
+import { ArrowRight, Menu, X } from "lucide-react";
+import { useEffect, useRef, useState } from "react";
 import { Link, useLocation } from "react-router";
 
 import { Button } from "@/components/ui/button";
-import { appLinks, routes, sectionNav, siteConfig } from "@/config/site";
+import { appLinks, routes, sectionNav } from "@/config/site";
+import { useActiveSection } from "@/hooks/use-active-section";
 import { cn } from "@/lib/utils";
 import { Logo } from "./logo";
 
-const links = [...sectionNav, { href: routes.methodology, label: "Methodology" }];
+const links = [
+  ...sectionNav,
+  { id: "methodology", href: routes.methodology, label: "Methodology" },
+];
+const sectionIds = sectionNav.map((section) => section.id);
 
 export function SiteHeader() {
+  const menuButton = useRef<HTMLButtonElement>(null);
   const [scrolled, setScrolled] = useState(false);
   const location = useLocation();
   // The phone menu belongs to the page it was opened on, so it closes on navigation.
   const [openOn, setOpenOn] = useState<string | null>(null);
   const open = openOn === location.key;
+  const section = useActiveSection(sectionIds, location.pathname);
+  const current = location.pathname === routes.methodology ? "methodology" : section;
+  const currentOf = (id: string) =>
+    id !== current ? undefined : id === "methodology" ? "page" : "location";
+
+  useEffect(() => {
+    if (!open) return;
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key !== "Escape") return;
+      setOpenOn(null);
+      menuButton.current?.focus();
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [open]);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 8);
@@ -37,33 +58,31 @@ export function SiteHeader() {
             <Link
               key={item.href}
               to={item.href}
-              className="rounded-md px-3 py-2 text-sm font-medium text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
+              aria-current={currentOf(item.id)}
+              className="rounded-md px-3 py-2 text-sm font-medium text-muted-foreground transition-colors hover:bg-muted hover:text-foreground aria-[current]:bg-accent aria-[current]:text-primary"
             >
               {item.label}
             </Link>
           ))}
         </nav>
         <div className="flex items-center gap-2">
-          <span className="hidden items-center gap-1.5 rounded-full border bg-background px-3 py-1 text-xs font-medium xl:inline-flex">
-            <MapPin className="size-3.5 text-primary" aria-hidden />
-            {siteConfig.region}
-          </span>
           <Button asChild variant="ghost" size="sm" className="hidden sm:inline-flex">
             <a href={appLinks.signIn}>Sign in</a>
           </Button>
-          <Button asChild size="sm" className="shadow-sm">
+          <Button asChild size="sm" className="hidden shadow-sm min-[22.5rem]:inline-flex">
             <a href={appLinks.calculator}>
               Price your car
               <ArrowRight />
             </a>
           </Button>
           <button
+            ref={menuButton}
             type="button"
             onClick={() => setOpenOn(open ? null : location.key)}
             aria-expanded={open}
             aria-controls="mobile-menu"
             aria-label={open ? "Close menu" : "Open menu"}
-            className="flex size-9 items-center justify-center rounded-md border bg-background lg:hidden"
+            className="flex size-10 cursor-pointer items-center justify-center rounded-md border bg-background lg:hidden"
           >
             {open ? <X className="size-4" /> : <Menu className="size-4" />}
           </button>
@@ -81,7 +100,8 @@ export function SiteHeader() {
               <li key={item.href}>
                 <Link
                   to={item.href}
-                  className="block rounded-md px-3 py-2.5 text-sm font-medium hover:bg-muted"
+                  aria-current={currentOf(item.id)}
+                  className="block rounded-md px-3 py-2.5 text-sm font-medium hover:bg-muted aria-[current]:text-primary"
                 >
                   {item.label}
                 </Link>

@@ -14,7 +14,7 @@ export function CtaBand() {
           />
           <p className="relative inline-flex items-center gap-2 rounded-full bg-white/10 px-3 py-1 text-xs font-semibold">
             <MapPin className="size-3.5" aria-hidden />
-            Live for {siteConfig.region}, {siteConfig.state}
+            {siteConfig.state} first, {siteConfig.nextStates.length} more states to follow
           </p>
           <h2
             id="cta-title"
@@ -23,8 +23,8 @@ export function CtaBand() {
             Walk into the showroom knowing the number.
           </h2>
           <p className="relative mx-auto mt-3 max-w-xl text-lg leading-8 text-white/75">
-            Create a free account with Google or your email, then price your car in about 30
-            seconds.
+            Create a free account with Google or your email, then price your car or check the quote
+            you already have.
           </p>
           <div className="relative mt-8 flex flex-col justify-center gap-3 sm:flex-row">
             <Button asChild size="lg" variant="secondary" className="h-12 px-6 text-base shadow-lg">

@@ -7,7 +7,7 @@ const steps: { icon: LucideIcon; title: string; body: string; href: string; cta:
   {
     icon: IndianRupee,
     title: "Know the fair price",
-    body: "Pick the car and the pincode you’ll buy in. You get the charges you must pay and a fair range for insurance.",
+    body: "Pick the car, your pincode and who is buying. You get the charges you must pay and a fair range for insurance.",
     href: appLinks.calculator,
     cta: "Price a car",
   },
@@ -36,11 +36,7 @@ const steps: { icon: LucideIcon; title: string; body: string; href: string; cta:
 
 export function Journey() {
   return (
-    <section
-      id="how-it-works"
-      aria-labelledby="journey-title"
-      className="scroll-mt-16 bg-card py-20 sm:py-24"
-    >
+    <section id="how-it-works" aria-labelledby="journey-title" className="bg-card py-20 sm:py-24">
       <div className="container-page">
         <SectionHeading
           id="journey-title"

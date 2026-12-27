@@ -6,8 +6,7 @@ export type SplitPart = {
   amount: number;
 };
 
-/** Demo data names it `ex-showroom`; the API's component is `ex_showroom`. */
-const isExShowroom = (line: PriceLine) => line.id === "ex-showroom" || line.id === "ex_showroom";
+const isExShowroom = (line: PriceLine) => line.id === "ex-showroom";
 
 const sumOf = (lines: PriceLine[], pick: (line: PriceLine) => number) =>
   lines.reduce((total, line) => total + pick(line), 0);
@@ -49,9 +48,7 @@ function split(lines: PriceLine[], pick: (line: PriceLine) => number): SplitPart
 
 /** Where a fair on-road price goes, at the low end of the insurance range. */
 export function splitFairPrice(price: FairPrice): SplitPart[] {
-  return split(price.lines, (line) =>
-    line.bucket === "range" ? price.insuranceLow : line.fairAmount,
-  );
+  return split(price.lines, (line) => line.fairAmount);
 }
 
 /** Where the dealer's quoted total goes, add-ons included. */
