@@ -1,20 +1,15 @@
-import {
-  ArrowRight,
-  Check,
-  FileCheck2,
-  Handshake,
-  IndianRupee,
-  Store,
-  type LucideIcon,
-} from "lucide-react";
-import { useRef, useState, type KeyboardEvent, type ReactNode } from "react";
+import { ArrowRight, FileCheck2, Handshake, Store, Wallet, type LucideIcon } from "lucide-react";
+import { useRef, useState, type ComponentType, type KeyboardEvent } from "react";
 
 import { AppWindow } from "@/components/shared/app-window";
 import { SectionHeading } from "@/components/shared/section-heading";
 import { Button } from "@/components/ui/button";
 import { appLinks } from "@/config/site";
 import { cn } from "@/lib/utils";
-import { FairPriceMock, PackMock, QuoteAuditMock, ShowroomsMock } from "./tool-mocks";
+import { BudgetDemo } from "./budget-demo";
+import { PackDemo } from "./pack-demo";
+import { QuoteAuditDemo } from "./quote-audit-demo";
+import { ShowroomsDemo } from "./showrooms-demo";
 
 type Tool = {
   id: string;
@@ -22,77 +17,51 @@ type Tool = {
   icon: LucideIcon;
   title: string;
   body: string;
-  points: string[];
   href: string;
   cta: string;
-  screen: string;
-  mock: ReactNode;
+  Demo: ComponentType;
 };
 
 export const tools: Tool[] = [
-  {
-    id: "fair-price",
-    label: "Fair price",
-    icon: IndianRupee,
-    title: "The on-road price your car should cost",
-    body: "Choose the car, the pincode you’ll buy in, whether you’re buying as yourself or a company, and cash or loan. FairQuote applies Telangana’s rules for that RTO.",
-    points: [
-      "Four numbers at a glance: fair on-road, must pay, insurance from, add-ons at ₹0",
-      "A bar that shows where the money goes: car, taxes and registration, insurance",
-      "Every line opens to the rule and the source behind it",
-    ],
-    href: appLinks.calculator,
-    cta: "Price a car",
-    screen: "Fair price",
-    mock: <FairPriceMock />,
-  },
   {
     id: "quote-audit",
     label: "Quote audit",
     icon: FileCheck2,
     title: "Your dealer’s quote, checked line by line",
-    body: "Copy in the amounts from the showroom’s proforma. They’re grouped the way charges behave, and each one is compared with its fair amount as you type.",
-    points: [
-      "Lines above fair turn red and say by how much",
-      "A live panel keeps the quote total and the overcharge in view",
-      "The result lists what to question, with a reason for each",
-    ],
+    body: "Copy in the amounts from the showroom’s proforma. Each one is compared with its fair amount as you type, and anything above fair turns red and says by how much.",
     href: appLinks.quoteChecker,
-    cta: "Audit a quote",
-    screen: "Quote audit",
-    mock: <QuoteAuditMock />,
+    cta: "Audit your quote",
+    Demo: QuoteAuditDemo,
   },
   {
     id: "showrooms",
     label: "Showrooms",
     icon: Store,
     title: "The same car at every showroom near you",
-    body: "Dealers within your radius, ranked by effective on-road price, so you know where to go first and what to quote back to the others.",
-    points: [
-      "Cheapest first, with how far each one is above the best",
-      "Verified quotes (a real dated proforma) labelled apart from estimates",
-      "Distance and area for each dealer",
-    ],
+    body: "Showrooms in reach, cheapest first, so you know where to go and what to quote back to the others. A verified price is a real, dated proforma. An estimate is only a guide, and says so.",
     href: appLinks.compare,
     cta: "Compare showrooms",
-    screen: "Showrooms",
-    mock: <ShowroomsMock />,
+    Demo: ShowroomsDemo,
+  },
+  {
+    id: "budget",
+    label: "Cars in my budget",
+    icon: Wallet,
+    title: "What your money really buys",
+    body: "Ex-showroom prices make cars look cheaper than they are. Set the most you want to pay in total, and see which cars fit with tax, registration and insurance included.",
+    href: appLinks.budget,
+    cta: "Find cars in your budget",
+    Demo: BudgetDemo,
   },
   {
     id: "negotiation-pack",
     label: "Negotiation pack",
     icon: Handshake,
     title: "What to say at the showroom, written for you",
-    body: "Built from your own quote: the fair total to aim for, how much you could save, and a short, polite line for each charge you want removed or reviewed.",
-    points: [
-      "Your target price and possible savings at the top",
-      "One calm sentence per flagged line",
-      "Share it on WhatsApp, copy it, or print it as a PDF",
-    ],
+    body: "Made from your own audited quote: the price to aim for, and one calm sentence for each charge to question. Print it, copy it or send it to whoever is going with you.",
     href: appLinks.negotiationPack,
-    cta: "See a pack",
-    screen: "Negotiation pack",
-    mock: <PackMock />,
+    cta: "Make your pack",
+    Demo: PackDemo,
   },
 ];
 
@@ -101,6 +70,7 @@ export function ToolsTour() {
   const [active, setActive] = useState(0);
   const tabRefs = useRef<(HTMLButtonElement | null)[]>([]);
   const tool = tools[active] ?? tools[0]!;
+  const { Demo } = tool;
 
   // Arrow keys move between tabs, as in any tab list.
   const onKeyDown = (event: KeyboardEvent) => {
@@ -113,17 +83,13 @@ export function ToolsTour() {
   };
 
   return (
-    <section
-      id="tools"
-      aria-labelledby="tools-title"
-      className="scroll-mt-16 bg-ink py-20 text-white sm:py-24"
-    >
+    <section id="tools" aria-labelledby="tools-title" className="bg-ink py-20 text-white sm:py-24">
       <div className="container-page">
         <SectionHeading
           id="tools-title"
           eyebrow="The app"
-          title="Four tools, one purchase"
-          description="Each tool answers one question you’ll have on the way to the showroom. Pick one to see what it shows."
+          title="Try the tools here"
+          description="Each one answers a question you’ll have on the way to the showroom. These run on the example car; the app runs them on yours."
           tone="light"
         />
 
@@ -149,7 +115,7 @@ export function ToolsTour() {
                 tabIndex={selected ? 0 : -1}
                 onClick={() => setActive(index)}
                 className={cn(
-                  "flex h-11 shrink-0 items-center gap-2 rounded-full border px-4 text-sm font-semibold transition-all duration-200",
+                  "flex h-11 shrink-0 cursor-pointer items-center gap-2 rounded-full border px-4 text-sm font-semibold transition-all duration-200",
                   "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/70",
                   selected
                     ? "border-white bg-white text-ink shadow-lg"
@@ -168,21 +134,11 @@ export function ToolsTour() {
           role="tabpanel"
           id={`tool-panel-${tool.id}`}
           aria-labelledby={`tool-tab-${tool.id}`}
-          className="mt-8 grid items-center gap-10 duration-300 animate-in fade-in slide-in-from-bottom-2 motion-reduce:animate-none lg:grid-cols-[1fr_1.15fr]"
+          className="mt-8 grid items-start gap-8 lg:gap-10 duration-300 animate-in fade-in slide-in-from-bottom-2 motion-reduce:animate-none lg:grid-cols-[1fr_1.15fr]"
         >
           <div>
             <h3 className="text-2xl font-extrabold leading-tight sm:text-3xl">{tool.title}</h3>
             <p className="mt-3 leading-7 text-white/70">{tool.body}</p>
-            <ul className="mt-6 space-y-3">
-              {tool.points.map((point) => (
-                <li key={point} className="flex gap-3 text-sm leading-6">
-                  <span className="mt-0.5 flex size-5 shrink-0 items-center justify-center rounded-full bg-[oklch(0.8_0.16_150/0.2)] text-[oklch(0.85_0.15_150)]">
-                    <Check className="size-3" aria-hidden />
-                  </span>
-                  {point}
-                </li>
-              ))}
-            </ul>
             <Button asChild variant="secondary" className="mt-8 shadow-md">
               <a href={tool.href}>
                 {tool.cta}
@@ -190,8 +146,10 @@ export function ToolsTour() {
               </a>
             </Button>
           </div>
-          <div aria-hidden className="text-foreground">
-            <AppWindow title={`FairQuote · ${tool.screen}`}>{tool.mock}</AppWindow>
+          <div className="min-w-0 text-foreground">
+            <AppWindow title={`FairQuote · ${tool.label}`}>
+              <Demo />
+            </AppWindow>
           </div>
         </div>
       </div>

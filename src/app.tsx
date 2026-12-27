@@ -26,7 +26,7 @@ export function App() {
       </a>
       <ScrollManager />
       <SiteHeader />
-      <main id="main" className="flex-1">
+      <main id="main" tabIndex={-1} className="flex-1 outline-none">
         <Suspense fallback={<div className="min-h-[60vh]" aria-busy="true" />}>
           <Routes>
             <Route path={routes.home} element={<HomePage />} />

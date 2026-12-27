@@ -2,7 +2,7 @@ import type { LucideIcon } from "lucide-react";
 import type { ReactNode } from "react";
 
 import { cn } from "@/lib/utils";
-import { toneChip, type Tone } from "./stat-tile";
+import { toneChip, type Tone } from "@/lib/tone";
 
 type SectionCardProps = {
   icon?: LucideIcon;

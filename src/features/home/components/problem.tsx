@@ -1,7 +1,7 @@
 import { Layers, MapPinned, Receipt, type LucideIcon } from "lucide-react";
 
 import { SectionHeading } from "@/components/shared/section-heading";
-import { toneChip, type Tone } from "@/components/shared/stat-tile";
+import { toneChip, type Tone } from "@/lib/tone";
 import { cn } from "@/lib/utils";
 
 const problems: { icon: LucideIcon; tone: Tone; title: string; body: string }[] = [
@@ -15,7 +15,7 @@ const problems: { icon: LucideIcon; tone: Tone; title: string; body: string }[] 
     icon: MapPinned,
     tone: "warning",
     title: "Price sites stop at the city",
-    body: "Aggregators show one figure for Hyderabad. Road tax and fees follow your RTO, and two showrooms a few kilometres apart can quote very different totals for the same car.",
+    body: "Most show one figure per city. But two showrooms a few kilometres apart can quote very different totals for the same car.",
   },
   {
     icon: Receipt,
@@ -37,10 +37,7 @@ export function Problem() {
         />
         <ul className="mt-10 grid gap-4 md:grid-cols-3">
           {problems.map(({ icon: Icon, tone, title, body }) => (
-            <li
-              key={title}
-              className="rounded-xl border bg-card p-6 shadow-sm transition-all duration-300 hover:-translate-y-0.5 hover:shadow-md"
-            >
+            <li key={title} className="rounded-xl border bg-card p-6 shadow-sm">
               <span
                 className={cn(
                   "flex size-11 items-center justify-center rounded-lg",

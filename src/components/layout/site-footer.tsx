@@ -8,7 +8,9 @@ const appColumn = [
   { href: appLinks.calculator, label: "Fair price" },
   { href: appLinks.quoteChecker, label: "Quote audit" },
   { href: appLinks.compare, label: "Showrooms" },
+  { href: appLinks.budget, label: "Cars in my budget" },
   { href: appLinks.negotiationPack, label: "Negotiation pack" },
+  { href: appLinks.dealers, label: "For dealers" },
 ];
 
 export function SiteFooter() {
@@ -18,11 +20,11 @@ export function SiteFooter() {
         <div className="max-w-xs">
           <Logo tone="light" />
           <p className="mt-4 text-sm leading-6 text-white/65">
-            Fair new-car prices, showroom by showroom. Built in {siteConfig.region}.
+            Fair new-car prices, showroom by showroom. {siteConfig.state} first.
           </p>
           <p className="mt-4 flex items-center gap-2 text-xs text-white/65">
             <ShieldCheck className="size-4 text-[oklch(0.8_0.11_255)]" aria-hidden />
-            We never share your details with dealers.
+            Showrooms get your details only when you say so.
           </p>
         </div>
         <nav aria-label="The app">
@@ -89,9 +91,9 @@ export function SiteFooter() {
       </div>
       <div className="border-t border-white/10">
         <p className="container-page py-5 text-xs leading-5 text-white/55">
-          © {new Date().getFullYear()} {siteConfig.name}. Prices are estimates for{" "}
-          {siteConfig.region}, {siteConfig.state}, from published rules and sample dealer quotes.
-          Always confirm the final proforma with your dealer.
+          © {new Date().getFullYear()} {siteConfig.name}. Prices here are estimates for{" "}
+          {siteConfig.state}; the dealer quote and showrooms are examples. Always confirm the final
+          proforma with your dealer.
         </p>
       </div>
     </footer>

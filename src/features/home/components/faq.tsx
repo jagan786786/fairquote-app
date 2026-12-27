@@ -9,21 +9,20 @@ export const faqs: { question: string; answer: ReactNode }[] = [
   {
     question: "What does FairQuote actually do?",
     answer:
-      "It works out what a new car should cost on the road for your pincode, checks your dealer’s quote against that line by line, compares showrooms near you, and gives you a short script for the lines you want removed.",
+      "It works out what a new car should cost on the road where you live, checks your dealer’s quote against that line by line, compares showrooms near you, and gives you a short script for the lines you want removed.",
   },
   {
     question: "How is this different from car price websites?",
     answer:
-      "Price websites show one on-road figure per city. FairQuote works it out for the RTO that covers your pincode, separates what you must pay from what you can negotiate, and checks the actual quote a showroom gave you.",
+      "Price websites show one on-road figure per city. FairQuote works it out from your state’s rules and who is buying, separates what you must pay from what you can negotiate, and checks the actual quote a showroom gave you.",
   },
   {
     question: "Where do your prices come from?",
     answer: (
       <>
-        The ex-showroom price comes from the manufacturer’s published price list. Road tax,
-        registration and fees come from Telangana’s transport rules for your RTO, and TCS from the
-        Income-tax Act. Insurance is a market range, not one figure. Every line in the app names its
-        source.{" "}
+        Road tax comes from the state’s own order, registration fees from the Central Motor Vehicles
+        Rules, and TCS from the Income-tax Act. Each ex-showroom price names where and when we read
+        it. Insurance is a market range, not one figure.{" "}
         <Link to={routes.methodology} className="font-medium text-primary hover:underline">
           Read the methodology
         </Link>
@@ -41,18 +40,18 @@ export const faqs: { question: string; answer: ReactNode }[] = [
         <a href={appLinks.settings} className="font-medium text-primary hover:underline">
           settings
         </a>
-        , where you can download or delete your data.
+        , where you can download your data or delete your account.
       </>
     ),
   },
   {
-    question: "Do you share my number with dealers?",
+    question: "Will dealers get my number?",
     answer:
-      "No. FairQuote never asks for your phone number, and we never sell or pass your details to showrooms.",
+      "Only if you want one to. You can price cars and audit quotes without giving a number. If you ask a showroom to contact you, book a test drive or accept a private offer, that one showroom gets your name and number, after you agree.",
   },
   {
-    question: "Which cities do you cover?",
-    answer: `${siteConfig.region}, ${siteConfig.state}, for now. More cities follow once their state tax rules and showroom prices are verified.`,
+    question: "Which states do you cover?",
+    answer: `${siteConfig.state} first. You can already set the app to ${siteConfig.nextStates.slice(0, -1).join(", ")} or ${siteConfig.nextStates.at(-1) ?? ""}, but prices there appear only once we have that state’s tax rules and real prices.`,
   },
   {
     question: "Can a dealer really remove a charge?",
@@ -68,7 +67,7 @@ export const faqs: { question: string; answer: ReactNode }[] = [
 
 export function Faq() {
   return (
-    <section id="faq" aria-labelledby="faq-title" className="scroll-mt-16 bg-card py-20 sm:py-24">
+    <section id="faq" aria-labelledby="faq-title" className="bg-card py-20 sm:py-24">
       <div className="container-page grid gap-10 lg:grid-cols-[1fr_1.6fr]">
         <SectionHeading
           id="faq-title"

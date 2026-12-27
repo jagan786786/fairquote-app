@@ -1,7 +1,7 @@
 import { BadgeCheck, BookOpenCheck, Calculator, Gauge, Lock, type LucideIcon } from "lucide-react";
 
 import { SectionHeading } from "@/components/shared/section-heading";
-import { toneChip, type Tone } from "@/components/shared/stat-tile";
+import { toneChip, type Tone } from "@/lib/tone";
 import { cn } from "@/lib/utils";
 
 const labels: { icon: LucideIcon; tone: Tone; name: string; body: string }[] = [
@@ -21,7 +21,7 @@ const labels: { icon: LucideIcon; tone: Tone; name: string; body: string }[] = [
     icon: Calculator,
     tone: "primary",
     name: "Calculated",
-    body: "Computed from the car, your pincode’s RTO, your payment mode and the state’s rules.",
+    body: "Computed from the car, your place, who is buying, how you pay and the state’s rules.",
   },
 ];
 
@@ -29,12 +29,12 @@ const promises: { icon: LucideIcon; title: string; body: string }[] = [
   {
     icon: BookOpenCheck,
     title: "Sources on every line",
-    body: "Manufacturer price lists, the Telangana transport department and the Income-tax Act. Each line in the app names where its number comes from.",
+    body: "The state’s own tax orders, the Motor Vehicles Rules and the Income-tax Act. Each line in the app names where its number comes from.",
   },
   {
     icon: Lock,
-    title: "Your details stay yours",
-    body: "Sign up with Google or your email; we never ask for your phone number, and never sell or pass your details to showrooms.",
+    title: "Showrooms don’t know who you are",
+    body: "Pricing a car or auditing a quote sends nothing to a showroom. One gets your name and number only when you choose it and agree.",
   },
 ];
 

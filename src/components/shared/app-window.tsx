@@ -2,11 +2,7 @@ import type { ReactNode } from "react";
 
 import { cn } from "@/lib/utils";
 
-/**
- * A picture of the app, drawn with the app's own components and sample data, inside a
- * browser frame. It's an illustration: marked `aria-hidden` where the surrounding text
- * already says what it shows, and never interactive.
- */
+/** A browser-like frame around something that shows how the app works. */
 export function AppWindow({
   title,
   children,

@@ -14,32 +14,35 @@ import {
 import type { ReactNode } from "react";
 
 import { SectionCard } from "@/components/shared/section-card";
-import { toneChip, type Tone } from "@/components/shared/stat-tile";
+import { toneChip, type Tone } from "@/lib/tone";
 import { Button } from "@/components/ui/button";
 import { appLinks } from "@/config/site";
-import { calculateFairPrice, roadTaxRate, sources, telanganaRules } from "@/content";
+import { calculateFairPrice, priceDate, roadTaxRate, sources, telanganaRules } from "@/content";
 import { formatLakhRange, formatRupees } from "@/lib/format";
 import { cn } from "@/lib/utils";
+import { RoadTaxExplorer } from "./road-tax-explorer";
 
 const example = calculateFairPrice();
 const exShowroom = example.variant.exShowroom;
 const amountOf = (id: string) => example.lines.find((line) => line.id === id)?.fairAmount ?? 0;
 const pct = (rate: number) => `${String(Number((rate * 100).toFixed(2)))}%`;
 const rules = telanganaRules;
+/** The waiver has a last day; the page stops mentioning it by itself. (The 1st, India time.) */
+const evWaiverInForce = Date.now() <= Date.parse(`${rules.evWaiverUntil}T23:59:59+05:30`);
 
 const mustPayRows: { charge: string; how: ReactNode; example: number; source: string }[] = [
   {
     charge: "Ex-showroom price",
-    how: "The manufacturer’s published price for the exact variant, in Telangana.",
+    how: "The manufacturer’s price for the exact variant, in Telangana.",
     example: amountOf("ex-showroom"),
-    source: "Manufacturer price list",
+    source: `Published prices, read ${priceDate}`,
   },
   {
     charge: "Road tax",
     how: (
       <>
-        A share of the ex-showroom price, by price slab (below). This car is in the{" "}
-        {pct(roadTaxRate(exShowroom))} slab.
+        A share of the ex-showroom price, by price and by who is buying (below). As a first car,
+        this one pays {pct(roadTaxRate(exShowroom))}.
       </>
     ),
     example: amountOf("road-tax"),
@@ -71,7 +74,7 @@ const mustPayRows: { charge: string; how: ReactNode; example: number; source: st
   },
   {
     charge: "TCS",
-    how: `${pct(rules.tcsRate)} of the price when it’s above ₹10 lakh. It isn’t a cost: you claim it back against your income tax.`,
+    how: `${pct(rules.tcsRate)} of the price when it’s above ₹10 lakh. You can claim it against your income tax.`,
     example: amountOf("tcs"),
     source: sources.tcs,
   },
@@ -244,40 +247,17 @@ export function MethodologyPage() {
           <SectionCard
             id="road-tax-slabs"
             icon={Info}
-            title="Road tax slabs in Telangana"
-            description="For cars owned by an individual, on the ex-showroom price."
-            bodyClassName="p-0 sm:p-0"
+            title="Road tax in Telangana"
+            description="Drag the price to see which slab a car falls in."
           >
-            <ul className="divide-y">
-              {rules.roadTaxSlabs.map((slab) => {
-                const current = roadTaxRate(exShowroom) === slab.rate;
-                return (
-                  <li
-                    key={slab.label}
-                    className={cn(
-                      "flex items-center justify-between px-5 py-3 sm:px-6",
-                      current && "bg-accent/60",
-                    )}
-                  >
-                    <span className="text-sm font-medium">
-                      {slab.label}
-                      {current && (
-                        <span className="ml-2 text-xs font-semibold text-primary">
-                          ← the example car
-                        </span>
-                      )}
-                    </span>
-                    <span className="font-extrabold tabular-nums">{pct(slab.rate)}</span>
-                  </li>
-                );
-              })}
-            </ul>
-            <p className="flex gap-2 border-t bg-muted/30 px-5 py-3 text-xs leading-5 text-muted-foreground sm:px-6">
-              <Zap className="mt-0.5 size-3.5 shrink-0 text-success" aria-hidden />
-              Electric cars registered up to 31 December 2026 pay no road tax or registration fee
-              under the state’s EV policy. Company-owned cars follow different rates, which we don’t
-              calculate yet.
-            </p>
+            <RoadTaxExplorer initialPrice={exShowroom} />
+            {evWaiverInForce && (
+              <p className="mt-4 flex gap-2 border-t pt-3 text-xs leading-5 text-muted-foreground">
+                <Zap className="mt-0.5 size-3.5 shrink-0 text-success" aria-hidden />
+                Electric cars registered up to 31 December 2026 pay no road tax or registration fee
+                ({sources.evWaiver}).
+              </p>
+            )}
           </SectionCard>
 
           <SectionCard
@@ -288,8 +268,9 @@ export function MethodologyPage() {
             description="Insurers price the same cover differently, so we give a range, not one figure."
           >
             <p className="text-sm leading-6 text-muted-foreground">
-              For comprehensive cover with zero depreciation, Hyderabad premiums in our sample run
-              from <strong className="text-foreground">{pct(rules.insuranceLow)}</strong> to{" "}
+              For comprehensive cover with zero depreciation, published first-year estimates for
+              Hyderabad run from{" "}
+              <strong className="text-foreground">{pct(rules.insuranceLow)}</strong> to{" "}
               <strong className="text-foreground">{pct(rules.insuranceHigh)}</strong> of the
               ex-showroom price. For the example car that’s{" "}
               <strong className="text-foreground">
@@ -341,11 +322,10 @@ export function MethodologyPage() {
           </h2>
           <ul className="mt-3 list-disc space-y-1.5 pl-5 text-sm leading-6 text-muted-foreground">
             <li>
-              Road tax rates come from a secondary source (April 2026), and the registration, HSRP,
-              smart card and hypothecation fees are indicative. We’re checking each against the
-              official notifications.
+              We found no official price for the number plates of new cars, so that amount is an
+              estimate. So is the insurance range: it comes from websites, not from insurers.
             </li>
-            <li>We cover Telangana only, for cars owned by an individual.</li>
+            <li>We have tax rules for Telangana only so far.</li>
             <li>
               Prices change. A fair price is for the day you check it; always confirm the final
               proforma with your dealer before you pay.

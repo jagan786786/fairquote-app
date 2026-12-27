@@ -1,6 +1,6 @@
-import { render, screen } from "@testing-library/react";
+import { fireEvent, render, screen } from "@testing-library/react";
 import { MemoryRouter } from "react-router";
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 
 import { App } from "./app";
 
@@ -19,8 +19,8 @@ describe("App routes", () => {
       /A car quote is hard to check/,
       /Four steps from first price to signing/,
       /Every on-road price is three kinds of charge/,
-      /Four tools, one purchase/,
-      /What a marked-up quote looks like/,
+      /Try the tools here/,
+      /Practise the conversation first/,
       /Every price says where it came from/,
       /Questions buyers ask/,
     ]) {
@@ -38,5 +38,16 @@ describe("App routes", () => {
   it("shows a 404 for unknown paths", () => {
     renderAt("/nope");
     expect(screen.getByRole("heading", { name: /This page doesn’t exist/ })).toBeInTheDocument();
+  });
+
+  it("scrolls to a section again when its link is pressed twice", async () => {
+    const scrollIntoView = vi.fn();
+    Element.prototype.scrollIntoView = scrollIntoView;
+    renderAt("/");
+    const link = screen.getAllByRole("link", { name: "FAQ" })[0]!;
+    fireEvent.click(link);
+    await vi.waitFor(() => expect(scrollIntoView).toHaveBeenCalledTimes(1));
+    fireEvent.click(link);
+    await vi.waitFor(() => expect(scrollIntoView).toHaveBeenCalledTimes(2));
   });
 });
